@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Birthday Gift</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+    background:#070707;
+    color:white;
+    font-family:'Poppins',sans-serif;
+}
+
+
+.bg{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top, rgba(255,215,120,.08), transparent 30%),
+    radial-gradient(circle at bottom, rgba(255,255,255,.05), transparent 30%),
+    #070707;
+    z-index:-5;
+}
+
+
+.stars{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-4;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:float linear infinite;
+    opacity:.7;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-10vh) scale(1);
+        opacity:0;
+    }
+}
+
+
+.blur{
+    position:fixed;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    filter:blur(120px);
+    background:rgba(255,200,120,.08);
+    z-index:-3;
+    animation:move 8s infinite alternate ease-in-out;
+}
+
+.blur:nth-child(2){
+    right:-100px;
+    bottom:-100px;
+}
+
+.blur:nth-child(1){
+    left:-100px;
+    top:-100px;
+}
+
+@keyframes move{
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(50px,30px);
+    }
+}
+
+
+.page{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:40px 20px;
+    position:absolute;
+    inset:0;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(40px);
+    transition:1.2s;
+}
+
+.page.active{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+}
+
+
+.small{
+    color:#d6a95f;
+    letter-spacing:6px;
+    font-size:11px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:90px;
+    font-weight:600;
+    line-height:1;
+    color:#fff8ec;
+    text-shadow:0 0 20px rgba(255,255,255,.08);
+}
+
+.gold{
+    color:#d6a95f;
+}
+
+.desc{
+    margin-top:20px;
+    color:#e0e0e0;
+    line-height:1.8;
+    max-width:700px;
+    font-size:17px;
+}
+
+
+button{
+    margin-top:40px;
+    padding:16px 40px;
+    border:1px solid #d6a95f;
+    background:rgba(255,255,255,.03);
+    backdrop-filter:blur(12px);
+    color:#f5d28c;
+    letter-spacing:4px;
+    cursor:pointer;
+    transition:.4s;
+    font-size:12px;
+}
+
+button:hover{
+    background:#d6a95f;
+    color:black;
+    box-shadow:0 0 25px rgba(214,169,95,.5);
+}
+
+
+.count{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:2px solid #d6a95f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+    font-family:'Cormorant Garamond',serif;
+    margin-bottom:20px;
+    box-shadow:0 0 30px rgba(214,169,95,.2);
+}
+
+
+.glass{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    border-radius:24px;
+    padding:30px;
+    box-shadow:0 0 30px rgba(0,0,0,.3);
+}
+
+
+.heart{
+    position:fixed;
+    top:-20px;
+    color:#ff5d8f;
+    animation:heartFall linear forwards;
+    z-index:999;
+}
+
+@keyframes heartFall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    width:100%;
+    max-width:1000px;
+    margin-top:40px;
+}
+
+.gallery img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:.5s;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.gallery img:hover{
+    transform:scale(1.04);
+    box-shadow:0 0 30px rgba(255,255,255,.1);
+}
+
+
+.typing{
+    border-right:2px solid #d6a95f;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 4s steps(40,end) forwards,
+    blink .8s infinite;
+}
+
+@keyframes typing{
+    to{
+        width:100%;
+    }
+}
+
+@keyframes blink{
+    50%{
+        border-color:transparent;
+    }
+}
+
+
+@media(max-width:768px){
+
+    h1{
+        font-size:55px;
+    }
+
+    .desc{
+        font-size:14px;
+    }
+
+    .count{
+        width:90px;
+        height:90px;
+        font-size:35px;
+    }
+
+    button{
+        padding:14px 28px;
+        font-size:10px;
+    }
+
+    .gallery img{
+        height:240px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="blur"></div>
+<div class="blur"></div>
+
+<div class="stars" id="stars"></div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+
+<section class="page active" id="page1">
+
+<div class="small">CELEBRATING</div>
+
+<h1>Aris Andrian</h1>
+
+<p class="desc typing">
+Everything about you matters. This website is specially made for you 💛
+</p>
+
+<button onclick="startExperience()">
+LET IT BEGIN
+</button>
+
+</section>
+
+
+<section class="page" id="page2">
+
+<div class="glass">
+
+<div class="count" id="count">3</div>
+
+<p class="desc">
+Preparing a little surprise...
+</p>
+
+</div>
+
+</section>
+
+
+<section class="page" id="page3">
+
+<div class="small">YOU ARE CORDIALLY INVITED</div>
+
+<h1>
+A Little Surprise <br>
+<span class="gold">Made With Love</span>
+</h1>
+
+<button onclick="nextPage(4)">
+OPEN
+</button>
+
+</section>
+
+
+<section class="page" id="page4">
+
+<div class="small">
+THANK YOU FOR EXISTING
+</div>
+
+<h1>
+Happy Birthday
+</h1>
+
+<p class="desc">
+You deserve all the happiness in this world ✨
+</p>
+
+<button onclick="nextPage(5)">
+SEE MEMORIES
+</button>
+
+</section>
+
+
+<section class="page" id="page5">
+
+<h1 class="gold">
+Our Memories
+</h1>
+
+<p class="desc">
+Every photo has a story 💛
+</p>
+
+<div class="gallery">
+
+<img src="foto1.jpeg">
+
+<img src="foto2.jpeg">
+
+<img src="foto3.jpeg">
+
+<img src="foto4.jpeg">
+
+</div>
+
+<button onclick="nextPage(6)">
+FINAL MESSAGE
+</button>
+
+</section>
+
+
+<section class="page" id="page6">
+
+<h1>
+I Love You 💛
+</h1>
+
+<p class="desc">
+Thank you for being part of my life.  
+I hope your birthday becomes one of the happiest moments ever ✨
+</p>
+
+<button onclick="replay()">
+↻ REPLAY
+</button>
+
+</section>
+
+<script>
+
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<200;i++){
+
+    let star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random()*100+"vw";
+
+    star.style.animationDuration =
+    Math.random()*10+5+"s";
+
+    star.style.opacity = Math.random();
+
+    stars.appendChild(star);
+}
+
+
+setInterval(()=>{
+
+    let heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100+"vw";
+
+    heart.style.fontSize =
+    Math.random()*20+10+"px";
+
+    heart.style.animationDuration =
+    Math.random()*3+3+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+},300);
+
+
+function nextPage(page){
+
+    document.querySelectorAll(".page")
+    .forEach(p=>p.classList.remove("active"));
+
+    document.getElementById("page"+page)
+    .classList.add("active");
+}
+
+
+function startExperience(){
+
+    document.getElementById("music").play();
+
+    nextPage(2);
+
+    let count = 3;
+
+    const counter =
+    document.getElementById("count");
+
+    const interval = setInterval(()=>{
+
+        count--;
+
+        counter.innerHTML = count;
+
+        if(count<=0){
+
+            clearInterval(interval);
+
+            nextPage(3);
+        }
+
+    },1000);
+}
+
+
+function replay(){
+
+    nextPage(1);
+}
+
+</script>
+
+</body>
+</html>
